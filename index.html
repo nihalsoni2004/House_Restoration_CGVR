@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#121416" />
+    <title>The Dream House — Luxury Estate Restoration</title>
+  </head>
+  <body>
+    <canvas id="scene" tabindex="0" aria-label="3D view of the estate"></canvas>
+
+    <div id="hud" hidden></div>
+
+    <div id="title" class="screen" role="dialog" aria-labelledby="title-heading">
+      <div class="title-vignette" aria-hidden="true"></div>
+      <div class="title-main">
+        <p class="eyebrow title-eyebrow"><span class="eyebrow-line"></span>AdaptiveSpace · Estate Restoration</p>
+        <h1 id="title-heading" class="display title-h1">The Dream <em>House</em></h1>
+        <p class="title-lede" id="title-lede">A forgotten riverside mansion waits behind its gates. Restore it piece by piece, choose every design, and make it your home.</p>
+        <div class="title-stats" id="title-stats" hidden></div>
+        <div class="menu-buttons">
+          <button id="start-btn" type="button" class="btn primary big" disabled><span class="spinner"></span><span>Loading…</span></button>
+          <div class="menu-row">
+            <button id="btn-new" type="button" class="btn ghost">New game</button>
+            <button id="btn-save" type="button" class="btn ghost">Save</button>
+            <button id="btn-load" type="button" class="btn ghost">Load</button>
+          </div>
+          <div class="menu-row">
+            <button id="btn-settings" type="button" class="btn ghost">Settings</button>
+            <button id="btn-controls" type="button" class="btn ghost">Controls</button>
+          </div>
+        </div>
+        <p class="note" id="load-note"></p>
+      </div>
+
+      <aside class="title-side glass" id="title-side" hidden aria-label="Settings and controls">
+        <header class="side-head">
+          <nav class="tabs small">
+            <button type="button" class="tab" data-tab="settings">Settings</button>
+            <button type="button" class="tab" data-tab="controls">Controls</button>
+          </nav>
+          <button type="button" class="icon-btn side-close" aria-label="Close">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+        </header>
+        <section data-pane="settings" class="settings-pane">
+          <h3 class="field-group-title">Audio</h3>
+          <label class="field"><span class="field-label">Master <output id="set-master-v"></output></span><input type="range" id="set-master" min="0" max="1" step="0.05" /></label>
+          <label class="field"><span class="field-label">Ambience <output id="set-ambience-v"></output></span><input type="range" id="set-ambience" min="0" max="1" step="0.05" /></label>
+          <label class="field"><span class="field-label">Effects <output id="set-effects-v"></output></span><input type="range" id="set-effects" min="0" max="1" step="0.05" /></label>
+          <label class="field"><span class="field-label">Music <output id="set-music-v"></output></span><input type="range" id="set-music" min="0" max="1" step="0.05" /></label>
+          <label class="switch"><input type="checkbox" id="set-muted" /><i></i><span>Mute all audio (N)</span></label>
+          <h3 class="field-group-title">Controls &amp; view</h3>
+          <label class="field"><span class="field-label">Mouse sensitivity <output id="set-sensitivity-v"></output></span><input type="range" id="set-sensitivity" min="0.3" max="2.5" step="0.1" /></label>
+          <label class="field"><span class="field-label">Camera view</span>
+            <select id="set-view"><option value="third">Third person (follow)</option><option value="first">First person (eye level)</option></select></label>
+          <label class="switch"><input type="checkbox" id="set-guide" /><i></i><span>Show control guide</span></label>
+          <h3 class="field-group-title">Graphics</h3>
+          <label class="field"><span class="field-label">Quality</span>
+            <select id="set-quality"><option value="high">High — ambient occlusion, bloom, soft shadows</option><option value="low">Low — faster, for integrated graphics</option></select></label>
+        </section>
+        <section data-pane="controls" hidden>
+          <dl class="controls-list" id="controls-list"></dl>
+        </section>
+      </aside>
+    </div>
+
+    <div id="panel-layer"></div>
+    <div id="toasts" aria-live="polite"></div>
+    <div id="celebrate" aria-live="polite"></div>
+    <div id="fade" aria-hidden="true"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
